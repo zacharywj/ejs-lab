@@ -2,6 +2,8 @@ const express = require('express');
 const app = express();
 app.listen(3000); 
 
+app.set('view engine', 'ejs'); // configuring EJS as the templating engine
+
 const RESTAURANT = {
   name: 'The Green Byte Bistro',
   isOpen: true,
@@ -52,8 +54,6 @@ const RESTAURANT = {
 }
 
 
-app.set('view engine', 'ejs'); // configuring EJS as the templating engine
-
 // HOME route:
 app.get('/', (req, res) => {
   res.render('home', { // renders home.ejs template
@@ -62,12 +62,15 @@ app.get('/', (req, res) => {
 });
 
 
+
 // MENU route:
 app.get('/menu', (req, res) => { // new 'menu' route
   res.render('menu', { // renders the menu.ejs template
     menu: RESTAURANT.menu // passing 'menu' array data (from RESTAURANTS above) to be used in menu.ejs
   });
 });
+
+
 
 // CATEGORY route:
 app.get('/menu/:category', (req, res) => {

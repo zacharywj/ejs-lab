@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-app.listen(3000); 
+
 
 app.set('view engine', 'ejs'); // configuring EJS as the templating engine
 
@@ -79,5 +79,7 @@ app.get('/menu/:category', (req, res) => {
   res.render('category', { categoryName: category, menu: filteredMenu 
   }); // passing category name and filtered menu to category.ejs
 });
-  
 
+app.listen(3000, () => {
+  console.log('Server is running on http://localhost:3000');
+});
